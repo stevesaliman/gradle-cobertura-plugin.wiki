@@ -18,11 +18,11 @@ buildscript {
         /* here's the github repository */
         add(new org.apache.ivy.plugins.resolver.URLResolver()) {
             name = "cobertura"
-            addArtifactPattern 'https://github.com/valkolovos/gradle_cobertura/raw/master/ivy/[module]/[revision]/[module].[ext]'
+            addArtifactPattern "https://github.com/valkolovos/gradle_cobertura/raw/master/ivy/[module]/[revision]/[module].[ext]"
         }
     }
     dependencies {
-        classpath 'gradle_cobertura:gradle_cobertura:1.0-rc1' // here's the ivy resolution for the cobertura plugin
+        classpath "gradle_cobertura:gradle_cobertura:1.0-rc1" // here's the ivy resolution for the cobertura plugin
     }
 }
 ```
