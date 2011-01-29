@@ -12,13 +12,15 @@ apply plugin: org.gradle.api.plugins.CoberturaPlugin
 In addition, add github as a repository for your buildscript:
 <pre><code>
 buildscript {
+    // using a variable to make wiki look cleaner
+    def githubBase = 'https://github.com/valkolovos/gradle_cobertura/raw/master/ivy'
     repositories {
         /* keep any existing buildscript repositories you might have */
         /* here's the github repository */
         add(new org.apache.ivy.plugins.resolver.URLResolver()) {
             name = 'cobertura'
-            addArtifactPattern 'https://github.com/valkolovos/gradle_cobertura/raw/master/ivy/[organization]/[module]/[revision]/[module].[ext]'
-            addIvyPattern 'https://github.com/valkolovos/gradle_cobertura/raw/master/ivy/[organization]/[module]/[revision]/ivy.xml'
+            addArtifactPattern "${githubBase}/[organization]/[module]/[revision]/[module].[ext]"
+            addIvyPattern "${githubBase}/[organization]/[module]/[revision]/ivy.xml"
         }
         mavenCentral() // you'll need this if you don't already have it
     }
