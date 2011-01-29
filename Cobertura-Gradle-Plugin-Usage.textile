@@ -29,6 +29,7 @@ buildscript {
     }
 }
 </code></pre>
+
 The code will only be instrumented if a GenerateCoverageReportTask is in the task graph.
 
 h2. Tasks
