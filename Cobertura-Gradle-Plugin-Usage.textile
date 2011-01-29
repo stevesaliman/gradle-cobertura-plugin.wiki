@@ -10,7 +10,7 @@ apply plugin: org.gradle.api.plugins.CoberturaPlugin
 ```
 
 In addition, add github as a repository for your buildscript:
-```ruby
+<pre><code>
 buildscript {
     repositories {
         /* keep any existing buildscript repositories you might have */
@@ -25,9 +25,7 @@ buildscript {
         classpath 'gradle_cobertura:gradle_cobertura:1.0-rc2' // here's the ivy resolution for the cobertura plugin
     }
 }
-```
-
-
+</code></pre>
 The code will only be instrumented if a GenerateCoverageReportTask is in the task graph.
 
 h2. Tasks
