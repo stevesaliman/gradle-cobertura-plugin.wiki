@@ -1,6 +1,6 @@
 h1. Cobertura Plugin
 
-The Cobertura plugin adds cobertura code coverage targets to a project
+The Cobertura plugin adds cobertura code coverage targets to a project. "See announcements and changes here.":https://github.com/valkolovos/gradle_cobertura/wiki/Announcements
 
 h2. Usage
 
