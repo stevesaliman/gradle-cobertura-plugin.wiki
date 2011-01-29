@@ -10,7 +10,7 @@ apply plugin: org.gradle.api.plugins.CoberturaPlugin
 ```
 
 In addition, add github as a repository for your buildscript:
-```java
+```ruby
 buildscript {
     repositories {
         /* keep any existing buildscript repositories you might have */
