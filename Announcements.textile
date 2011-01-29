@@ -1,0 +1,5 @@
+h1. Watch this page for news and announcements about Cobertura Gradle plugin releases and information.
+
+h2. Version 1.0-RC2 released
+* Initial upload of plugin
+* See "Cobertura Plugin Wiki":https://github.com/valkolovos/gradle_cobertura/wiki for documentation
