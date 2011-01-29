@@ -17,8 +17,8 @@ buildscript {
         /* here's the github repository */
         add(new org.apache.ivy.plugins.resolver.URLResolver()) {
             name = 'cobertura'
-            addArtifactPattern 'https://github.com/valkolovos/gradle_cobertura/raw/master/ivy/[module]/[revision]/[module].[ext]'
-            addIvyPattern 'https://github.com/valkolovos/gradle_cobertura/raw/master/ivy/[module]/[revision]/ivy.xml'
+            addArtifactPattern 'https://github.com/valkolovos/gradle_cobertura/raw/master/ivy/[organization]/[module]/[revision]/[module].[ext]'
+            addIvyPattern 'https://github.com/valkolovos/gradle_cobertura/raw/master/ivy/[organization]/[module]/[revision]/ivy.xml'
         }
         mavenCentral() // you'll need this if you don't already have it
     }
