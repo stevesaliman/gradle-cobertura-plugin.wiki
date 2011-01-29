@@ -14,15 +14,15 @@ In addition, add github as a repository for your buildscript:
 buildscript {
     repositories {
         /* keep any existing buildscript repositories you might have */
-        mavenCentral() // you'll need this if you don't already have it
         /* here's the github repository */
         add(new org.apache.ivy.plugins.resolver.URLResolver()) {
-            name = "cobertura"
-            addArtifactPattern "https://github.com/valkolovos/gradle_cobertura/raw/master/ivy/[module]/[revision]/[module].[ext]"
+            name = 'cobertura'
+            addArtifactPattern 'https://github.com/valkolovos/gradle_cobertura/raw/master/ivy/[module]/[revision]/[module].[ext]'
         }
+        mavenCentral() // you'll need this if you don't already have it
     }
     dependencies {
-        classpath "gradle_cobertura:gradle_cobertura:1.0-rc1" // here's the ivy resolution for the cobertura plugin
+        classpath 'gradle_cobertura:gradle_cobertura:1.0-rc2' // here's the ivy resolution for the cobertura plugin
     }
 }
 ```
