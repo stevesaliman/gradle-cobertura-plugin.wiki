@@ -25,7 +25,7 @@ buildscript {
         mavenCentral() // you'll need this if you don't already have it
     }
     dependencies {
-        classpath 'gradle_cobertura:gradle_cobertura:1.0-rc2' // here's the ivy resolution for the cobertura plugin
+        classpath 'gradle_cobertura:gradle_cobertura:1.0-rc3' // here's the ivy resolution for the cobertura plugin
     }
 }
 </code></pre>

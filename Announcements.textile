@@ -1,5 +1,8 @@
 h3. Watch this page for news and announcements about Cobertura Gradle plugin releases and information.
 
-h2. Version 1.0-RC2 released
+h2. Version 1.0-rc3 released
+ * Removed add of 'mavenCentral()' to project repositories. Some maven repository is required to get the plugin to work and mavenCentral was conflicting with a local Artifactory install.
+
+h2. Version 1.0-rc2 released
 * Initial upload of plugin
 * See "Cobertura Plugin Wiki":https://github.com/valkolovos/gradle_cobertura/wiki for documentation
