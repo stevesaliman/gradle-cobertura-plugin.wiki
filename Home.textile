@@ -7,7 +7,9 @@ h2. Usage
 To use the Cobertura plugin, you can use the initialization script provided on GitHub:
 <pre><code>
 buildscript {
-    apply from: 'https://github.com/valkolovos/gradle_cobertura/raw/master/ivy/gradle_cobertura/gradle_cobertura/1.0-rc4/coberturainit.gradle'
+    // using a variable to make wiki look cleaner
+    def githubBase = 'https://github.com/valkolovos/gradle_cobertura/raw/master/ivy'
+    apply from: "${githubBase}/gradle_cobertura/gradle_cobertura/1.0-rc4/coberturainit.gradle"
 }
 </code></pre>
 
