@@ -1,5 +1,9 @@
 h3. Watch this page for news and announcements about Cobertura Gradle plugin releases and information.
 
+h2. Version 1.0 released
+ * *This version requires Gradle 1.0-milestone7*
+ * Updated gradle api calls to no longer use deprecated methods.
+
 h2. Version 1.0-rc4 released
  * Changed name of published artifact to include version number.
  * Added coberturainit.gradle script to make application of plugin easier and less messy.
