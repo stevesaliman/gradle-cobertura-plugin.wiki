@@ -4,14 +4,16 @@ The Cobertura plugin adds cobertura code coverage targets to a project. "See ann
 
 h2. Usage
 
-To use the Cobertura plugin, you can use the initialization script provided on GitHub:
-<pre><code>
-buildscript {
-    // using a variable to make wiki look cleaner
-    def githubBase = 'https://raw.github.com/valkolovos/gradle_cobertura/master/ivy'
-    apply from: "${githubBase}/gradle_cobertura/gradle_cobertura/1.0-rc4/coberturainit.gradle"
-}
-</code></pre>
+To use, add the following to your build.gradle file:
+
+Gradle 1.0-milestone-7 and later:
+<pre><code>buildscript {
+    apply from: 'https://github.com/valkolovos/gradle_cobertura/raw/master/repo/gradle_cobertura/gradle_cobertura/1.0/coberturainit.gradle'
+}</code></pre>
+Gradle 1.0-milestone-6 and earlier:
+<pre><code>buildscript {
+    apply from: 'https://github.com/valkolovos/gradle_cobertura/raw/master/repo/gradle_cobertura/gradle_cobertura/1.0-rc4/coberturainit.gradle'
+}</code></pre>
 
 The code will only be instrumented if a GenerateCoverageReportTask is in the task graph.
 
