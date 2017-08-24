@@ -140,11 +140,12 @@ cobertura {
 
 h2. Troubleshooting
 
-1. If you get all failing tests in builds then you might be ignoring getters/setters and might need to set this parameter like so, or remove the whole line: ```coverageIgnoreTrivial = false``` 
+1.  Instrumentation errors might appear where getters/setters are used and so you might need to set this parameter like so, or remove the whole line: ```coverageIgnoreTrivial = false``` 
 
-2. If you get *Failed while instrumenting code:* because of missing dependencies like "Apache Oro" then you will need to add the SLF4J library like so in Gradle example form:
+2. If you get all failing tests in builds then you will need to add the SLF4J library into your *build.gradle* like so:
 ```
 dependencies {
     testRuntime "org.slf4j:slf4j-api:1.7.10"
 }
 ```
+If you add SLF4J in the cobertura.gradle file in the dependencies.classpath, it does *not* have any impact and the tests will continue to fail, so add it instead as a testRuntime dependency in your *build.gradle* file. 
