@@ -62,3 +62,89 @@ task generateXmlCoverage(type: com.orbitz.gradle.cobertura.tasks.GenerateCoverag
     coverageExcludes = [ '.*org\\.foo\\..*' ]
 }
 ```
+
+h2. Gradle usage and Jenkins
+
+You can create a custom cobertura.gradle plugin file and then apply this in your existing build.gradle file like so:
+
+*cobertura.gradle* file
+
+```
+buildscript {
+    repositories {
+      mavenCentral()
+	dependencies.classpath 	'net.saliman:gradle-cobertura-plugin:2.3.2',
+				'net.sourceforge.cobertura:cobertura:2.1.1',
+				'org.apache.commons:commons-lang3:3.2',
+				'oro:oro:2.0.8',
+				'org.ow2.asm:asm:5.0.1',
+				'org.ow2.asm:asm-analysis:5.0.1',
+				'org.ow2.asm:asm-commons:5.0.1',
+				'org.ow2.asm:asm-tree:5.0.1',
+				'org.ow2.asm:asm-util:5.0.1'
+    }
+}
+ 
+// We use the type of the plugin instead of the id.
+// This is the class that defines the plugin. We can leave off 
+// .class, because Gradle uses Groovy.
+apply plugin: net.saliman.gradle.plugin.cobertura.CoberturaPlugin
+
+//check if the environment is JENKINS or LOCAL
+def jenkinsHome = System.getenv('JENKINS_HOME')
+
+//default build dir of local gradle
+def jobpath = new File(buildDir.toString() + "/reports/cobertura")
+if(jenkinsHome)
+    jobpath = new File(System.getenv('JENKINS_HOME') + "/jobs/" + System.getenv('JOB_NAME') + "/builds/reports/cobertura")
+mkdir jobpath
+
+cobertura {
+    coverageFormats = ['html', 'xml']				
+    coverageIgnores = ['org.slf4j.Logger.*']	//only an example to skip instrumentation
+    coverageReportDir = jobpath
+}
+
+test.finalizedBy(project.tasks.cobertura)
+logger.info('DONE Configuring Cobertura Plugin')
+```
+
+*build.gradle* file
+
+```
+apply plugin: 'java'
+apply plugin: 'eclipse'
+apply from: 'cobertura.gradle'
+
+dependencies {
+    testRuntime "org.slf4j:slf4j-api:1.7.10"
+}
+
+task doStuff {
+  // STUFF...
+}
+
+/*
+// This is just an example of how to customize the Cobertura coverage reporting
+// to exclude certain classes from being inspected and reported.
+cobertura {
+   coverageExcludes =
+  ['.*com.example.gateway.cache.*',
+   '.*com.example.gateway.common.*',
+   '.*com.example.gateway.model.*',
+   '.*com.example.gateway.dao.ConfigParamDao.*'
+  ]
+}
+*/
+```
+
+h2. Troubleshooting
+
+1. If you get all failing tests in builds then you might be ignoring getters/setters and might need to set this parameter like so, or remove the whole line: ```coverageIgnoreTrivial = false``` 
+
+2. If you get *Failed while instrumenting code:* because of missing dependencies like "Apache Oro" then you will need to add the SLF4J library like so in Gradle example form:
+```
+dependencies {
+    testRuntime "org.slf4j:slf4j-api:1.7.10"
+}
+```
