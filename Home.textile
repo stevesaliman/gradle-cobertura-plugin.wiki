@@ -6,24 +6,28 @@ h2. Usage
 
 To use, add the following to your build.gradle file:
 
-Gradle 1.0-milestone-7 and later:
-<pre><code>buildscript {
-    apply from: 'https://github.com/stevesaliman/gradle-cobertura-plugin/raw/master/repo/gradle_cobertura/gradle_cobertura/1.0/coberturainit.gradle'
+Gradle 2.1 and later:
+<pre><code>plugins {
+    id 'net.saliman.cobertura' version '2.5.0' 
 }</code></pre>
-Gradle 1.0-milestone-6 and earlier:
+Gradle 2.0 and earlier:
 <pre><code>buildscript {
-    apply from: 'https://github.com/stevesaliman/gradle-cobertura-plugin/raw/master/repo/gradle_cobertura/gradle_cobertura/1.0-rc4/coberturainit.gradle'
-}</code></pre>
+    repositories {
+        mavenCentral()
+        // The next repo is only needed while using SNAPSHOT versions
+        maven { url "https://oss.sonatype.org/content/repositories/snapshots" }
+    }
+    dependencies {
+        classpath "net.saliman:gradle-cobertura-plugin:2.5.0"
+    }
+}
+apply plugin: 'net.saliman.cobertura'</code></pre>
 
-The code will only be instrumented if a GenerateCoverageReportTask is in the task graph.
+The code will only be instrumented if the coberturaReport task is in the task graph.
 
 h2. Tasks
 
-The Cobertura plugin adds the following tasks to a project:
-
-* cobertura - Executes tests and generates a cobertura code coverage report in the directory specified by the convention's +reportDir+ property
-** depends on: cleanTest, test
-** type: com.orbitz.gradle.cobertura.tasks.GenerateCoverageReportTask
+The Cobertura plugin adds several tasks to a project.  See the usage.md file for more details.
 
 h2. Customizing
 
@@ -33,35 +37,7 @@ cobertura {
 }
 ```
 
-h2. Convention Properties
-
-* coverageDirs (type: List<String>) - Directories under the base directory containing classes to be instrumented.
-** default value is [ _project.sourceSets.main.classesDir.path_ ]
-* coverageDatafile (type: File) - Path to data file to use for Cobertura.
-** default value is _project.buildDir.path_@/cobertura/cobertura.ser@
-* coverageReportDir (type: String) -Path to report directory for coverage report.
-** default value is _project.reportsDir.path_@/cobertura@
-* coverageFormat (type: String) - Format of cobertura report.
-** default value is @html@
-* coverageSourceDirs (type: Set<File>) - Directories of source files to use.
-** default value is _project.sourceSets.main.java.srcDirs_
-* coverageIncludes (type: List<String>) - List of regular expressions to specify which class files to include in coverage report
-** default value is an empty set
-* coverageExcludes (type: List<String>) - List of regular expressions to specify which class files to exclude from coverage report
-** default value is an empty set
-
-These properties are provided by a org.gradle.api.plugins.CoberturaConvention object
-
-h2. GenerateCoverageReportTask
-
-You can add custom instances of this task to do generate additional coverage reports. For example, you might want to have an XML format of the coverage report generated. To do that, you would add another task of type GenerateCoverageReportTask like this:
-
-```ruby
-task generateXmlCoverage(type: com.orbitz.gradle.cobertura.tasks.GenerateCoverageReportTask, dependsOn: 'cobertura') {
-    format = 'xml'
-    coverageExcludes = [ '.*org\\.foo\\..*' ]
-}
-```
+See the usage.md document for more details.
 
 h2. Gradle usage and Jenkins
 
@@ -73,7 +49,7 @@ You can create a custom cobertura.gradle plugin file and then apply this in your
 buildscript {
     repositories {
       mavenCentral()
-	dependencies.classpath 	'net.saliman:gradle-cobertura-plugin:2.3.2',
+	dependencies.classpath 	'net.saliman:gradle-cobertura-plugin:2.5.0',
 				'net.sourceforge.cobertura:cobertura:2.1.1',
 				'org.apache.commons:commons-lang3:3.2',
 				'oro:oro:2.0.8',
