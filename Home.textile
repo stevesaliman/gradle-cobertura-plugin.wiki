@@ -1,6 +1,6 @@
 h1. Cobertura Plugin
 
-The Cobertura plugin adds cobertura code coverage targets to a project. "See announcements and changes here.":https://github.com/valkolovos/gradle_cobertura/wiki/Announcements
+The Cobertura plugin adds cobertura code coverage targets to a project. "See announcements and changes here.":https://github.com/stevesaliman/gradle-cobertura-plugin/wiki/Announcements
 
 h2. Usage
 
@@ -8,11 +8,11 @@ To use, add the following to your build.gradle file:
 
 Gradle 1.0-milestone-7 and later:
 <pre><code>buildscript {
-    apply from: 'https://github.com/valkolovos/gradle_cobertura/raw/master/repo/gradle_cobertura/gradle_cobertura/1.0/coberturainit.gradle'
+    apply from: 'https://github.com/stevesaliman/gradle-cobertura-plugin/raw/master/repo/gradle_cobertura/gradle_cobertura/1.0/coberturainit.gradle'
 }</code></pre>
 Gradle 1.0-milestone-6 and earlier:
 <pre><code>buildscript {
-    apply from: 'https://github.com/valkolovos/gradle_cobertura/raw/master/repo/gradle_cobertura/gradle_cobertura/1.0-rc4/coberturainit.gradle'
+    apply from: 'https://github.com/stevesaliman/gradle-cobertura-plugin/raw/master/repo/gradle_cobertura/gradle_cobertura/1.0-rc4/coberturainit.gradle'
 }</code></pre>
 
 The code will only be instrumented if a GenerateCoverageReportTask is in the task graph.
