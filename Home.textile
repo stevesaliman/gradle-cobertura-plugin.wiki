@@ -6,11 +6,11 @@ h2. Usage
 
 To use, add the following to your build.gradle file:
 
-Gradle 2.1 and later:
+Gradle 2.1 and later (But not for android-development, because this will generate an empty report!):
 <pre><code>plugins {
-    id 'net.saliman.cobertura' version '2.5.0' 
+    id 'net.saliman.cobertura' version '2.5.4' 
 }</code></pre>
-Gradle 2.0 and earlier:
+Gradle 2.0 and earlier (and android development):
 <pre><code>buildscript {
     repositories {
         mavenCentral()
@@ -18,7 +18,7 @@ Gradle 2.0 and earlier:
         maven { url "https://oss.sonatype.org/content/repositories/snapshots" }
     }
     dependencies {
-        classpath "net.saliman:gradle-cobertura-plugin:2.5.0"
+        classpath "net.saliman:gradle-cobertura-plugin:2.5.4"
     }
 }
 apply plugin: 'net.saliman.cobertura'</code></pre>
